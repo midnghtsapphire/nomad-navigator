@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { TrendingUp, DollarSign, Euro, PoundSterling, Plus, Trash2, Pencil, X, Check } from "lucide-react";
-import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer } from "recharts";
+import { AreaChart, Area, XAxis, YAxis, Tooltip, ResponsiveContainer, type TooltipContentProps } from "recharts";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/hooks/useAuth";
 import { Button } from "@/components/ui/button";
@@ -26,16 +26,31 @@ const currencyConfig = {
 
 const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-const CustomTooltip = ({ active, payload, label }: any) => {
+const CustomTooltip = ({
+  active,
+  payload,
+  label,
+}: Partial<Pick<TooltipContentProps, "active" | "payload" | "label">>) => {
   if (active && payload && payload.length) {
     return (
       <div className="glass rounded-lg p-3 border border-border">
         <p className="text-sm font-medium text-foreground mb-2">{label}</p>
-        {payload.map((entry: any, index: number) => (
-          <p key={index} className="text-sm" style={{ color: entry.color }}>
-            {entry.name.toUpperCase()}: {currencyConfig[entry.name.toUpperCase() as keyof typeof currencyConfig]?.symbol || "$"}{entry.value.toLocaleString()}
-          </p>
-        ))}
+        {payload.map((entry, index) => {
+          const seriesName = String(entry.name ?? "").toUpperCase();
+          const symbol = currencyConfig[seriesName as keyof typeof currencyConfig]?.symbol || "$";
+          const amount =
+            typeof entry.value === "number"
+              ? entry.value.toLocaleString()
+              : entry.value == null
+                ? ""
+                : String(entry.value);
+          return (
+            <p key={index} className="text-sm" style={{ color: entry.color }}>
+              {seriesName}: {symbol}
+              {amount}
+            </p>
+          );
+        })}
       </div>
     );
   }

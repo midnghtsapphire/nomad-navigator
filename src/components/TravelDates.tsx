@@ -156,7 +156,6 @@ const TravelDates = ({ countryId, countryName, onDaysUpdate }: TravelDatesProps)
                 mode="single"
                 selected={newStartDate}
                 onSelect={setNewStartDate}
-                initialFocus
                 className="p-3 pointer-events-auto"
               />
             </PopoverContent>
@@ -184,7 +183,6 @@ const TravelDates = ({ countryId, countryName, onDaysUpdate }: TravelDatesProps)
                 selected={newEndDate}
                 onSelect={setNewEndDate}
                 disabled={(date) => newStartDate ? date < newStartDate : false}
-                initialFocus
                 className="p-3 pointer-events-auto"
               />
             </PopoverContent>
