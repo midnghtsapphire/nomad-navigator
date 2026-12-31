@@ -25,6 +25,10 @@ export default tseslint.config(
       "@typescript-eslint/no-empty-object-type": "warn",
       "@typescript-eslint/no-require-imports": "warn",
       "@typescript-eslint/no-explicit-any": "warn",
+      // React Compiler rules introduced in eslint-plugin-react-hooks v7 — warn on existing patterns
+      "react-hooks/immutability": "warn",
+      "react-hooks/set-state-in-effect": "warn",
+      "react-hooks/purity": "warn",
     },
   },
 );
